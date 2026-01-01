@@ -1,0 +1,378 @@
+/* =========================================================
+   ZYNTRX LABS – GLOBAL STYLESHEET
+   Enterprise-grade UI | Stable | Scalable
+   ========================================================= */
+
+
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+:root {
+  --primary: #22d3ee;
+  --primary-dark: #0891b2;
+  --background: #020617;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border-light: rgba(255, 255, 255, 0.08);
+  --text-muted: #94a3b8;
+  --glow: rgba(34, 211, 238, 0.35);
+}
+
+
+/* =========================================================
+   CSS RESET & BASE
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, Ubuntu, Cantarell,
+               "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   PAGE FADE TRANSITION
+   ========================================================= */
+.page {
+  animation: pageFade 0.6s ease-out forwards;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   HERO BACKGROUND (ANIMATED)
+   ========================================================= */
+.hero-bg {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34,211,238,0.08), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(14,165,233,0.08), transparent 45%),
+    linear-gradient(to bottom, #020617, #020617);
+}
+
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(34,211,238,0.15),
+    transparent
+  );
+  animation: rotateGlow 22s linear infinite;
+}
+
+.hero-bg > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   SCROLL REVEAL ANIMATION
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   SECTION HEADINGS & DESCRIPTIONS
+   ========================================================= */
+section h2 {
+  letter-spacing: 0.5px;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  background: var(--primary);
+  margin: 18px auto 0 auto;
+  opacity: 0.6;
+}
+
+section p {
+  max-width: 760px;
+}
+
+
+/* =========================================================
+   CARDS (SERVICES / PROJECTS / PROGRAMS)
+   ========================================================= */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 1.25rem;
+  padding: 2.75rem;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.18),
+    0 25px 50px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.9rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-dark)
+  );
+  color: #020617;
+  font-weight: 600;
+  transition: all 0.35s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px var(--glow);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-light);
+  padding: 0.85rem 1.9rem;
+  border-radius: 9999px;
+  transition: all 0.35s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+.stat-box {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+
+/* =========================================================
+   FORMS (CONTACT)
+   ========================================================= */
+form input,
+form textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-light);
+  border-radius: 0.75rem;
+  padding: 0.95rem 1rem;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: var(--primary);
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+
+/* =========================================================
+   ABOUT IMAGE / GALLERY IMAGE
+   ========================================================= */
+.about-image,
+.gallery-image {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.about-image img,
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.about-image:hover img,
+.gallery-image:hover img {
+  transform: scale(1.06);
+}
+
+
+/* =========================================================
+   GALLERY GRID
+   ========================================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.gallery-image {
+  height: 220px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  background: #020617;
+}
+
+footer a {
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--primary);
+}
+
+
+/* =========================================================
+   WHATSAPP FLOATING BUTTON
+   ========================================================= */
+a.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  font-size: 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+a.whatsapp-float:hover {
+  transform: scale(1.12);
+}
+
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+.text-muted {
+  color: var(--text-muted);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+.using-mouse *:focus {
+  outline: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+@media (max-width: 1024px) {
+  .card {
+    padding: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  section h2 {
+    font-size: 1.7rem;
+  }
+
+  .gallery-image {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-image {
+    height: 180px;
+  }
+}
